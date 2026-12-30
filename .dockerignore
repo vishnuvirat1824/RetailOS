@@ -10,3 +10,5 @@
 !frontend/*.html
 !frontend/assets/
 !frontend/assets/**
+!deploy/
+!deploy/container-entrypoint.sh

@@ -8,4 +8,5 @@
 *.md text eol=lf
 *.cmd text eol=crlf
 backend/mvnw text eol=lf
+deploy/container-entrypoint.sh text eol=lf
 

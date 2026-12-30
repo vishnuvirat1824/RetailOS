@@ -9,11 +9,12 @@ RUN bash ./mvnw -B -DskipTests package && \
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /opt/retailos
 COPY --from=build /workspace/retailos.jar retailos.jar
+COPY deploy/container-entrypoint.sh ./container-entrypoint.sh
 ENV SPRING_PROFILES_ACTIVE=prod \
     RETAILOS_BIND_ADDRESS=0.0.0.0 \
     DB_POOL_MIN_IDLE=1 \
     DB_POOL_MAX_SIZE=4
 EXPOSE 8080
 USER 10001:10001
-ENTRYPOINT ["java", "-XX:+UseSerialGC", "-XX:MaxRAMPercentage=55.0", "-jar", "retailos.jar"]
+ENTRYPOINT ["sh", "./container-entrypoint.sh"]
 CMD ["--server.port=${PORT:8080}"]

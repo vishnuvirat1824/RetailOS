@@ -138,6 +138,12 @@ Render terminates public HTTPS.
 Provision a dedicated MySQL database for the demo. One free testing option is
 Clever Cloud's MySQL DEV plan, subject to availability. Configure the service's
 private **DB_URL**, **DB_USERNAME**, **DB_PASSWORD**, and **JWT_SECRET** with
-the database provider's verified TLS settings. Use synthetic data and follow
+the database provider's verified TLS settings. If the provider uses a private
+CA, add the trusted public CA certificate as the Render secret file
+**mysql-ca.pem**. The container applies that CA to MySQL Connector/J. Prefer
+**VERIFY_IDENTITY** when the certificate matches the database hostname. Use
+**VERIFY_CA** with the dedicated cluster CA for certificates without a matching
+DNS name. Replace the file and redeploy if the provider rotates its CA.
+Use synthetic data and follow
 the first-login steps above if the demo needs an administrator.
 [Clever Cloud MySQL plans](https://www.clever.cloud/developers/doc/deploy/databases/mysql/)
