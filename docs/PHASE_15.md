@@ -125,3 +125,19 @@ pushing and check the **RetailOS CI** run. It provisions a disposable MySQL
 service, and a successful run publishes the executable JAR. The workflow runs
 verification only. Deploy the reviewed JAR using the host steps above.
 [GitHub Actions and Maven](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven)
+
+## Hosted portfolio demo
+
+The root Dockerfile packages the existing Java application for container hosts.
+On Render, create a Docker web service using the repository root and choose the
+Free instance. Set the health check path to **/actuator/health**. The container
+uses the platform's **PORT** and binds to all interfaces inside the container.
+Render terminates public HTTPS.
+[Render web services](https://render.com/docs/web-services)
+
+Provision a dedicated MySQL database for the demo. One free testing option is
+Clever Cloud's MySQL DEV plan, subject to availability. Configure the service's
+private **DB_URL**, **DB_USERNAME**, **DB_PASSWORD**, and **JWT_SECRET** with
+the database provider's verified TLS settings. Use synthetic data and follow
+the first-login steps above if the demo needs an administrator.
+[Clever Cloud MySQL plans](https://www.clever.cloud/developers/doc/deploy/databases/mysql/)

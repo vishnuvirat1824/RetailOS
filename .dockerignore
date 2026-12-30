@@ -1,0 +1,12 @@
+**
+!backend/
+!backend/.mvn/
+!backend/.mvn/**
+!backend/mvnw
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!frontend/
+!frontend/*.html
+!frontend/assets/
+!frontend/assets/**
