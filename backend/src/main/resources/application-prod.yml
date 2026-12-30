@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      pool-name: RetailOS-Prod-Pool
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: 30000
+      validation-timeout: 5000
+  jpa:
+    show-sql: false
+  flyway:
+    enabled: ${RETAILOS_RUN_MIGRATIONS:true}
+
+server:
+  address: ${RETAILOS_BIND_ADDRESS:127.0.0.1}
+  forward-headers-strategy: ${RETAILOS_FORWARD_HEADERS:none}
+
+springdoc:
+  swagger-ui:
+    enabled: ${RETAILOS_API_DOCS:false}
+  api-docs:
+    enabled: ${RETAILOS_API_DOCS:false}
+
+retailos:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+
+logging:
+  level:
+    root: INFO
+    com.retailos: INFO
+

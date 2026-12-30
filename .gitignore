@@ -1,0 +1,33 @@
+# IDEs
+.idea/
+.project
+.classpath
+.settings/
+.sts4-cache/
+.vscode/
+*.iml
+
+# Java / Maven
+**/target/
+*.class
+*.log
+
+# Local configuration and secrets
+.env
+deploy/*.env
+frontend/node_modules/
+**/.env
+!.env.example
+!**/.env.example
+application-local.yml
+**/application-local.yml
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated business files
+exports/
+invoices/
+
