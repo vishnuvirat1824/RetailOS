@@ -23,12 +23,15 @@ jobs:
           --health-cmd="mysql --protocol=tcp -h 127.0.0.1 -u retailos_app -pci-app-password retailos -e 'SELECT 1'"
           --health-interval=5s --health-timeout=5s --health-retries=24
     env:
-      DB_URL: jdbc:mysql://127.0.0.1:${{ job.services.mysql.ports[3306] }}/retailos?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC
       DB_USERNAME: retailos_app
       DB_PASSWORD: ci-app-password
       RETAILOS_TEST_MYSQL: 'true'
       RETAILOS_TEST_BROWSER: 'true'
     steps:
+      - name: Configure the MySQL service URL
+        env:
+          MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: echo "DB_URL=jdbc:mysql://127.0.0.1:${MYSQL_PORT}/retailos?sslMode=DISABLED&allowPublicKeyRetrieval=true&connectionTimeZone=UTC" >> "$GITHUB_ENV"
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
         with:
